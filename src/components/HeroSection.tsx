@@ -33,8 +33,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               >
                 {SHOP_DETAILS.tagline}.
               </h1>
-              <p className="text-[16px] leading-[1.65] text-[#4E4842] max-w-[56ch] mb-8">
+              <p className="text-[16px] leading-[1.65] text-[#4E4842] max-w-[56ch] mb-3.5">
                 To deliver an excellent coffee experience through constant growth and innovation, fostering an unyielding commitment to the quality and sustainable coffee community.
+              </p>
+              <p className="font-display italic text-sm font-medium text-[#B9423A] mb-8">
+                &ldquo;Coffee is what brings us together.&rdquo;
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
