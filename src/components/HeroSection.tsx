@@ -15,7 +15,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onVisitLocation,
   onOpenAccount,
 }) => {
-  const { user, userProfile, openAuthModal } = useShop();
+  const { user, userProfile } = useShop();
 
   return (
     <section id="top" className="border-b border-[#E6E2D8]">
@@ -82,15 +82,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-4 w-full">
                   <p className="text-sm text-[#4E4842]">
-                    Tap any drink on the menu to vote or sign in to write a star rating and review.
+                    Tap any drink or coffee bag on the menu to vote or sign in to write a star rating and review.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => openAuthModal(false)}
-                    className="text-sm font-semibold text-[#B9423A] underline underline-offset-4 hover:text-[#96312A] cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    Admin Login
-                  </button>
                 </div>
               )}
             </div>

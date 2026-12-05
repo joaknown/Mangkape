@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Lock } from 'lucide-react';
 import { getSectionPath, SHOP_DETAILS } from '../data/catalog';
 import { useShop } from '../context/ShopContext';
 
@@ -8,6 +9,52 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { user, isAdmin, openAuthModal } = useShop();
+  const bottomSentinelRef = useRef<HTMLDivElement>(null);
+  const [atFooterEnd, setAtFooterEnd] = useState(false);
+
+  useEffect(() => {
+    const el = bottomSentinelRef.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setAtFooterEnd(true);
+      return;
+    }
+
+    const checkScrollBottom = () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 32;
+      if (nearBottom) {
+        setAtFooterEnd(true);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const nearBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 32;
+        setAtFooterEnd(entry.isIntersecting || nearBottom);
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    window.addEventListener('scroll', checkScrollBottom, { passive: true });
+    checkScrollBottom();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', checkScrollBottom);
+    };
+  }, []);
+
+  const handleFooterAuthAction = () => {
+    if (!user) {
+      openAuthModal(false);
+    } else {
+      onNavigate(isAdmin ? 'cms' : 'orders');
+    }
+  };
 
   return (
     <footer className="bg-[#FAF9F6] py-12">
@@ -58,24 +105,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   e.preventDefault();
                   onNavigate(item.target);
                 }}
-                className="hover:text-[#181615] transition-colors w-fit"
+                className="hover:text-[#B9423A] transition-colors w-fit"
               >
                 {item.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                if (!user) {
-                  openAuthModal(false);
-                } else {
-                  onNavigate(isAdmin ? 'cms' : 'orders');
-                }
-              }}
-              className="hover:text-[#181615] transition-colors w-fit text-left cursor-pointer"
-            >
-              {!user ? 'Admin Login' : isAdmin ? 'Store Manager' : 'My Account'}
-            </button>
           </div>
         </div>
 
@@ -93,6 +127,30 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </a>
             .
           </p>
+        </div>
+
+        {/* Bottom End of Footer: Admin Login appears when scrolled down to the footer end */}
+        <div
+          ref={bottomSentinelRef}
+          className={`mt-6 pt-5 border-t border-[#E6E2D8] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all duration-300 ease-out ${
+            atFooterEnd
+              ? 'opacity-100 translate-y-0 pointer-events-auto'
+              : 'opacity-0 translate-y-2 pointer-events-none'
+          }`}
+        >
+          <p className="text-xs text-[#6B645C]">
+            {user
+              ? `Signed in${isAdmin ? ' · Store Manager access' : ' · Member access'}`
+              : 'Shop management access for Mang Kape staff'}
+          </p>
+          <button
+            type="button"
+            onClick={handleFooterAuthAction}
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-xs font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DD5F56]"
+          >
+            <Lock className="w-3.5 h-3.5" />
+            <span>{!user ? 'Admin Login' : isAdmin ? 'Store Manager' : 'My Account'}</span>
+          </button>
         </div>
       </div>
     </footer>

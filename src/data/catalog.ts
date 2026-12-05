@@ -602,7 +602,7 @@ export const DEFAULT_MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'beans-dayday-break',
-    name: 'Dayday Break',
+    name: 'Daybreak Blend',
     category: 'Coffee Beans',
     description:
       'An invigorating blend of Arabica and Robusta crafted for your smooth, reliable daily dose of caffeine.',

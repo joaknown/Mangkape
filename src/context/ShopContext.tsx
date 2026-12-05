@@ -247,9 +247,15 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       (snap) => {
         const docs: MenuItem[] = snap.docs.map((d) => {
           const data = d.data();
+          const itemId = String(data.id || d.id);
+          const rawName = String(data.name || '');
+          const name =
+            itemId === 'beans-dayday-break' && rawName === 'Dayday Break'
+              ? 'Daybreak Blend'
+              : rawName;
           return {
-            id: String(data.id || d.id),
-            name: String(data.name || ''),
+            id: itemId,
+            name,
             category: data.category,
             description: String(data.description || ''),
             tastingNotes: String(data.tastingNotes || ''),

@@ -17,7 +17,7 @@ const BASE_NAV_LINKS = [
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top' }) => {
-  const { user, isAdmin, openAuthModal } = useShop();
+  const { user, isAdmin } = useShop();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLinkClick = (target: string) => {
@@ -26,19 +26,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top
   };
 
   const handleAccountAction = () => {
+    if (!user) return;
     setMobileMenuOpen(false);
-    if (!user) {
-      openAuthModal(false);
-      return;
-    }
     onNavigate(isAdmin ? 'cms' : 'orders');
   };
 
-  const accountActionLabel = !user ? 'Admin Login' : isAdmin ? 'Store Manager' : 'My Account';
+  const accountActionLabel = isAdmin ? 'Store Manager' : 'My Account';
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E6E2D8]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Brand Title */}
         <a
           href={getSectionPath('top')}
@@ -57,8 +54,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top
           <span>Mang Kape</span>
         </a>
 
-        {/* Zone 2: 4 concise single-line text navigation links */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#4E4842]">
+        {/* Zone 2: Primary-highlighted navigation links */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-2 text-sm font-medium">
           {BASE_NAV_LINKS.map((link) => {
             const isActive = activeSection === link.target;
             return (
@@ -70,10 +67,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top
                   e.preventDefault();
                   handleLinkClick(link.target);
                 }}
-                className={`whitespace-nowrap shrink-0 py-1 border-b transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DD5F56] ${
+                className={`whitespace-nowrap shrink-0 px-3.5 py-2 rounded-lg transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DD5F56] ${
                   isActive
-                    ? 'text-[#181615] border-[#DD5F56] font-semibold'
-                    : 'border-transparent hover:text-[#181615] hover:border-[#181615]'
+                    ? 'bg-[#DD5F56] text-white font-semibold'
+                    : 'text-[#4E4842] hover:bg-[#DD5F56]/12 hover:text-[#B9423A]'
                 }`}
               >
                 {link.label}
@@ -82,21 +79,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top
           })}
         </nav>
 
-        {/* Zone 3: 1 Primary Action + Mobile Menu Trigger */}
+        {/* Zone 3: Signed-in Account Action + Mobile Menu Trigger */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={handleAccountAction}
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-sm font-medium text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DD5F56]"
-          >
-            <User className="w-4 h-4" />
-            <span>{accountActionLabel}</span>
-          </button>
+          {user && (
+            <button
+              type="button"
+              onClick={handleAccountAction}
+              className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-sm font-medium text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DD5F56]"
+            >
+              <User className="w-4 h-4" />
+              <span>{accountActionLabel}</span>
+            </button>
+          )}
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#181615] hover:bg-[#EFECE4] transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#181615] hover:bg-[#DD5F56]/12 hover:text-[#B9423A] transition-colors cursor-pointer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
           >
@@ -122,10 +121,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top
                   e.preventDefault();
                   handleLinkClick(link.target);
                 }}
-                className={`px-3 py-3 min-h-[44px] flex items-center text-sm font-medium rounded-lg transition-colors ${
+                className={`px-3.5 py-3 min-h-[44px] flex items-center text-sm font-medium rounded-lg transition-colors ${
                   isActive
-                    ? 'bg-[#EFECE4] text-[#B9423A] font-semibold'
-                    : 'text-[#181615] hover:bg-[#EFECE4]'
+                    ? 'bg-[#DD5F56] text-white font-semibold'
+                    : 'text-[#181615] hover:bg-[#DD5F56]/12 hover:text-[#B9423A]'
                 }`}
               >
                 {link.label}
