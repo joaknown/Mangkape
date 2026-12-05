@@ -7,6 +7,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AccountAndTrackingSection } from './components/AccountAndTrackingSection';
 import { AuthModal } from './components/AuthModal';
 import { CmsSection } from './components/CmsSection';
+import { CoffeeBeansSection } from './components/CoffeeBeansSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { HolidayTreatsSection } from './components/HolidayTreatsSection';
@@ -26,6 +27,7 @@ const SECTION_TO_PAGE_ID: Record<string, TrackedPageId> = {
   top: 'home',
   'holiday-treats': 'holiday-treats',
   menu: 'menu',
+  'coffee-beans': 'coffee-beans',
   story: 'story',
   orders: 'orders',
   location: 'location',
@@ -234,6 +236,7 @@ const StorefrontContent: React.FC = () => {
           onVisitLocation={() => navigateTo('location')}
         />
         <MenuSection />
+        <CoffeeBeansSection />
         <StorySection />
         <AccountAndTrackingSection onNavigate={navigateTo} />
         <LocationSection />

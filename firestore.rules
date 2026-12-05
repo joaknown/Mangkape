@@ -56,7 +56,7 @@ service cloud.firestore {
         ]) &&
         isValidId(data.id) &&
         data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
-        data.category in ['Perfectly Classic', 'Redefined Creation', 'Beyond Coffee', 'Specialty Options', 'Homegrown Signature', 'Blended Drinks'] &&
+        data.category in ['Perfectly Classic', 'Redefined Creation', 'Beyond Coffee', 'Specialty Options', 'Homegrown Signature', 'Blended Drinks', 'Coffee Beans'] &&
         data.description is string && data.description.size() >= 1 && data.description.size() <= 260 &&
         data.tastingNotes is string && data.tastingNotes.size() <= 120 &&
         data.priceCents is int && data.priceCents >= 50 && data.priceCents <= 500000 &&
@@ -135,7 +135,7 @@ service cloud.firestore {
     function isValidPageStat(data) {
       return data.keys().hasAll(['pageId', 'views', 'uniqueVisitors', 'updatedAt']) &&
         data.keys().hasOnly(['pageId', 'views', 'uniqueVisitors', 'updatedAt']) &&
-        data.pageId in ['site-overview', 'home', 'holiday-treats', 'menu', 'story', 'orders', 'location', 'cms'] &&
+        data.pageId in ['site-overview', 'home', 'holiday-treats', 'menu', 'coffee-beans', 'story', 'orders', 'location', 'cms'] &&
         data.views is int && data.views >= 0 && data.views <= 100000000 &&
         data.uniqueVisitors is int && data.uniqueVisitors >= 0 && data.uniqueVisitors <= 100000000 &&
         data.updatedAt is timestamp;

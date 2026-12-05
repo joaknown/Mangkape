@@ -6,6 +6,12 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --brand-primary: #DD5F56;
+  --brand-primary-hover: #C44A41;
+  --brand-ink: #B9423A;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);

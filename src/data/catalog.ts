@@ -26,7 +26,7 @@ export const IMAGE_MAP: Record<ImageKey, string> = {
   latte: mangKapeDefaultCup,
   matcha: mangKapeDefaultCup,
   coldbrew: mangKapeDefaultCup,
-  beans: mangKapeDefaultCup,
+  beans: '/assets/aistudio/750413B5-40D5-4289-B5F6-4263657485C9_5c1d9698.PNG',
 };
 
 export const MENU_CATEGORIES: MenuCategory[] = [
@@ -36,6 +36,11 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   'Specialty Options',
   'Homegrown Signature',
   'Blended Drinks',
+];
+
+export const ALL_CATALOG_CATEGORIES: MenuCategory[] = [
+  ...MENU_CATEGORIES,
+  'Coffee Beans',
 ];
 
 export const MENU_CATEGORY_META: Record<
@@ -61,6 +66,11 @@ export const MENU_CATEGORY_META: Record<
   },
   'Blended Drinks': {
     subtitle: 'Ice-blended coffee and creamy caffeine-free frappes',
+  },
+  'Coffee Beans': {
+    subtitle: 'Freshly roasted whole bean or custom-ground 125g bags to brew at home',
+    description:
+      'Aside from our drinks menu, Mang Kape offers freshly bagged coffee beans—highlighting our longtime partner farm in Atok, Benguet, homegrown Capiz highland Robusta, and signature blends crafted for home espresso and filter brewing.',
   },
 };
 
@@ -104,6 +114,14 @@ export const BASE_ITEM_POPULARITY: Record<
   'blended-strawberry-cream': { loves: 118, orders: 210, ratingAvg: 4.8, ratingCount: 46 },
   'blended-chocolate-chip': { loves: 109, orders: 196, ratingAvg: 4.7, ratingCount: 40 },
   'blended-matcha-cream': { loves: 136, orders: 248, ratingAvg: 4.8, ratingCount: 55 },
+
+  'beans-tayao-coffee-farms': { loves: 248, orders: 412, ratingAvg: 5.0, ratingCount: 104 },
+  'beans-reserve-blend': { loves: 196, orders: 318, ratingAvg: 4.9, ratingCount: 79 },
+  'beans-dayday-break': { loves: 162, orders: 284, ratingAvg: 4.8, ratingCount: 64 },
+  'beans-common-ground': { loves: 184, orders: 302, ratingAvg: 4.9, ratingCount: 72 },
+  'beans-capiz-robusta': { loves: 212, orders: 356, ratingAvg: 4.9, ratingCount: 86 },
+  'beans-premium-robusta': { loves: 148, orders: 238, ratingAvg: 4.8, ratingCount: 53 },
+  'beans-house-blend': { loves: 174, orders: 294, ratingAvg: 4.8, ratingCount: 69 },
 };
 
 export const DEFAULT_MENU_ITEMS: MenuItem[] = [
@@ -552,12 +570,117 @@ export const DEFAULT_MENU_ITEMS: MenuItem[] = [
     imageKey: 'latte',
     sortOrder: 31,
   },
+
+  // 7. Coffee Beans in a Bag
+  {
+    id: 'beans-tayao-coffee-farms',
+    name: 'Tayao Coffee Farms',
+    category: 'Coffee Beans',
+    description:
+      'Grown by our partner farmer from 2021 to the present in Pokit, Atok, Benguet. These washed highland beans are used in all our espresso-based drinks and filter coffee.',
+    tastingNotes: 'Clementine · Fuji apple · Chocolate body · 1,400 MASL · Washed · 125g bag',
+    priceCents: 32000,
+    isSeasonal: true,
+    inStock: true,
+    featured: true,
+    imageKey: 'beans',
+    sortOrder: 32,
+  },
+  {
+    id: 'beans-reserve-blend',
+    name: 'Reserve Blend',
+    category: 'Coffee Beans',
+    description:
+      'A curated reserve blend of Brazil Cerrado and Atok, Benguet coffee from the Philippines—balancing nutty chocolate depth with bright highland sweetness.',
+    tastingNotes: 'Brazil Cerrado & Atok, Benguet · Roasted nut · Cocoa finish · 125g bag',
+    priceCents: 34000,
+    isSeasonal: true,
+    inStock: true,
+    featured: true,
+    imageKey: 'beans',
+    sortOrder: 33,
+  },
+  {
+    id: 'beans-dayday-break',
+    name: 'Dayday Break',
+    category: 'Coffee Beans',
+    description:
+      'An invigorating blend of Arabica and Robusta crafted for your smooth, reliable daily dose of caffeine.',
+    tastingNotes: 'Arabica & Robusta blend · Crisp crema · Daily caffeine kick · 125g bag',
+    priceCents: 27000,
+    isSeasonal: false,
+    inStock: true,
+    featured: false,
+    imageKey: 'beans',
+    sortOrder: 34,
+  },
+  {
+    id: 'beans-common-ground',
+    name: 'Common Ground',
+    category: 'Coffee Beans',
+    description:
+      'A blend that brings us together, crafted from 100% Arabica beans uniting select international origins with fine Philippine coffee.',
+    tastingNotes: '100% Arabica · International & Philippine origins · Smooth balance · 125g bag',
+    priceCents: 31000,
+    isSeasonal: false,
+    inStock: true,
+    featured: true,
+    imageKey: 'beans',
+    sortOrder: 35,
+  },
+  {
+    id: 'beans-capiz-robusta',
+    name: 'Capiz Robusta',
+    category: 'Coffee Beans',
+    description:
+      'Locally homegrown Robusta harvested from the highlands of Capiz, delivering bold body, thick crema, and comforting dark-roasted notes.',
+    tastingNotes: 'Capiz Highland Robusta · Dark cacao · Rich bold crema · 125g bag',
+    priceCents: 24000,
+    isSeasonal: false,
+    inStock: true,
+    featured: true,
+    imageKey: 'beans',
+    sortOrder: 36,
+  },
+  {
+    id: 'beans-premium-robusta',
+    name: 'Premium Robusta',
+    category: 'Coffee Beans',
+    description:
+      'A curated selection of high-grade Robusta beans that offers distinctive aroma, clean dark sweetness, and unique characteristics.',
+    tastingNotes: 'Curated Robusta selection · Toasted cacao · Clean bold finish · 125g bag',
+    priceCents: 26500,
+    isSeasonal: true,
+    inStock: true,
+    featured: false,
+    imageKey: 'beans',
+    sortOrder: 37,
+  },
+  {
+    id: 'beans-house-blend',
+    name: 'House Blend',
+    category: 'Coffee Beans',
+    description:
+      'A versatile, comforting blend of locally sourced Philippine Robusta and Arabica roasted for rich, everyday espresso or pour-over brewing.',
+    tastingNotes: 'Local Robusta & Arabica · Caramelized roast · Balanced cup · 125g bag',
+    priceCents: 25500,
+    isSeasonal: false,
+    inStock: true,
+    featured: false,
+    imageKey: 'beans',
+    sortOrder: 38,
+  },
 ];
+
+export const DEFAULT_COFFEE_BEANS: MenuItem[] = DEFAULT_MENU_ITEMS.filter(
+  (item) => item.category === 'Coffee Beans'
+);
 
 export const SECTION_ROUTES: Record<string, string> = {
   top: '/',
   'holiday-treats': '/holiday-treats',
   menu: '/menu',
+  'coffee-beans': '/coffee-beans',
   story: '/our-story',
   orders: '/account',
   location: '/location',
@@ -568,6 +691,7 @@ export const SECTION_TITLES: Record<string, string> = {
   top: 'Mang Kape — Brewing happiness, one cup at a time',
   'holiday-treats': 'Holiday Treats — Mang Kape',
   menu: 'Menu — Mang Kape',
+  'coffee-beans': 'Coffee Beans — Mang Kape',
   story: 'Our Story — Mang Kape',
   orders: 'My Account — Mang Kape',
   location: 'Location — Mang Kape',
@@ -580,6 +704,8 @@ const ROUTE_TO_SECTION: Record<string, string> = {
   '/top': 'top',
   '/holiday-treats': 'holiday-treats',
   '/menu': 'menu',
+  '/coffee-beans': 'coffee-beans',
+  '/beans': 'coffee-beans',
   '/our-story': 'story',
   '/story': 'story',
   '/account': 'orders',
@@ -606,7 +732,7 @@ export function resolveSectionFromLocation(pathname: string, hash: string): stri
 }
 
 export const TRACKED_PAGES: {
-  id: 'home' | 'holiday-treats' | 'menu' | 'story' | 'orders' | 'location' | 'cms';
+  id: 'home' | 'holiday-treats' | 'menu' | 'coffee-beans' | 'story' | 'orders' | 'location' | 'cms';
   label: string;
   route: string;
   description: string;
@@ -628,6 +754,12 @@ export const TRACKED_PAGES: {
     label: 'Drinks Menu',
     route: '/menu',
     description: '6-category handcrafted menu with customer star ratings & favorites',
+  },
+  {
+    id: 'coffee-beans',
+    label: 'Coffee Beans',
+    route: '/coffee-beans',
+    description: 'Bagged whole bean & ground coffee offerings from partner farms',
   },
   {
     id: 'story',

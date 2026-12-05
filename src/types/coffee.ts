@@ -4,7 +4,8 @@ export type MenuCategory =
   | 'Beyond Coffee'
   | 'Specialty Options'
   | 'Homegrown Signature'
-  | 'Blended Drinks';
+  | 'Blended Drinks'
+  | 'Coffee Beans';
 
 export type ImageKey = 'latte' | 'matcha' | 'coldbrew' | 'beans' | 'hero';
 
@@ -84,6 +85,7 @@ export type TrackedPageId =
   | 'home'
   | 'holiday-treats'
   | 'menu'
+  | 'coffee-beans'
   | 'story'
   | 'orders'
   | 'location'

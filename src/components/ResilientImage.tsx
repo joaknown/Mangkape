@@ -32,7 +32,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
         role="img"
         aria-label={alt}
       >
-        <Coffee className="w-8 h-8 mb-2 text-[#1B3B2B] opacity-75" />
+        <Coffee className="w-8 h-8 mb-2 text-[#DD5F56] opacity-75" />
         <span className="text-xs font-medium tracking-wide text-[#4E4842]">
           {label || alt}
         </span>

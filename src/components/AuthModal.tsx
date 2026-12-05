@@ -104,7 +104,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthSuccess }) => {
               {authForMenuReview ? (
                 <Star className="w-4 h-4 fill-[#C88A1E] text-[#C88A1E] shrink-0" />
               ) : (
-                <Lock className="w-4 h-4 text-[#1B3B2B] shrink-0" />
+                <Lock className="w-4 h-4 text-[#DD5F56] shrink-0" />
               )}
               <span>
                 {authForMenuReview
@@ -125,7 +125,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthSuccess }) => {
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="w-4 h-4 accent-[#1B3B2B]"
+              className="w-4 h-4 accent-[#DD5F56]"
             />
             <span>Keep me signed in on this browser</span>
           </label>
@@ -134,7 +134,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onAuthSuccess }) => {
             type="button"
             disabled={submitting}
             onClick={handleLogin}
-            className="w-full py-3.5 px-5 min-h-[46px] text-sm font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="w-full py-3.5 px-5 min-h-[46px] text-sm font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             {submitting
               ? 'Signing in...'

@@ -11,6 +11,7 @@ interface NavbarProps {
 const BASE_NAV_LINKS = [
   { label: 'Holiday Treats', target: 'holiday-treats' },
   { label: 'Menu', target: 'menu' },
+  { label: 'Coffee Beans', target: 'coffee-beans' },
   { label: 'Our Story', target: 'story' },
   { label: 'Location', target: 'location' },
 ];
@@ -45,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top
             e.preventDefault();
             handleLinkClick('top');
           }}
-          className="inline-flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-[#181615] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B2B]"
+          className="inline-flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight text-[#181615] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DD5F56]"
         >
           <img
             src={SHOP_DETAILS.logoUrl}
@@ -69,9 +70,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top
                   e.preventDefault();
                   handleLinkClick(link.target);
                 }}
-                className={`whitespace-nowrap shrink-0 py-1 border-b transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B2B] ${
+                className={`whitespace-nowrap shrink-0 py-1 border-b transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DD5F56] ${
                   isActive
-                    ? 'text-[#181615] border-[#1B3B2B] font-semibold'
+                    ? 'text-[#181615] border-[#DD5F56] font-semibold'
                     : 'border-transparent hover:text-[#181615] hover:border-[#181615]'
                 }`}
               >
@@ -86,7 +87,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top
           <button
             type="button"
             onClick={handleAccountAction}
-            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-sm font-medium text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B2B]"
+            className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-sm font-medium text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DD5F56]"
           >
             <User className="w-4 h-4" />
             <span>{accountActionLabel}</span>
@@ -123,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection = 'top
                 }}
                 className={`px-3 py-3 min-h-[44px] flex items-center text-sm font-medium rounded-lg transition-colors ${
                   isActive
-                    ? 'bg-[#EFECE4] text-[#1B3B2B] font-semibold'
+                    ? 'bg-[#EFECE4] text-[#B9423A] font-semibold'
                     : 'text-[#181615] hover:bg-[#EFECE4]'
                 }`}
               >

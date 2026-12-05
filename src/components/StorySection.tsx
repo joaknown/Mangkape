@@ -175,7 +175,7 @@ export const StorySection: React.FC = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-xs font-medium text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
           >
-            <FileText className="w-3.5 h-3.5 text-[#1B3B2B]" />
+            <FileText className="w-3.5 h-3.5 text-[#DD5F56]" />
             <span>Read Original Story PDF</span>
           </a>
         </div>
@@ -195,7 +195,7 @@ export const StorySection: React.FC = () => {
               {/* Clean Caption & Carousel Controls below image */}
               <div className="p-4 border-t border-[#E6E2D8]">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-xs font-mono-tabular font-semibold text-[#1B3B2B]">
+                  <span className="text-xs font-mono-tabular font-semibold text-[#B9423A]">
                     {currentPhoto.era} · {activePhotoIdx + 1} / {ARCHIVE_PHOTOS.length}
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -238,7 +238,7 @@ export const StorySection: React.FC = () => {
                         aria-current={isActive ? 'true' : undefined}
                         className={`aspect-square rounded-md overflow-hidden border transition-all cursor-pointer ${
                           isActive
-                            ? 'border-[#1B3B2B] ring-2 ring-[#1B3B2B]/30'
+                            ? 'border-[#DD5F56] ring-2 ring-[#DD5F56]/30'
                             : 'border-[#E6E2D8] opacity-70 hover:opacity-100'
                         }`}
                       >
@@ -267,7 +267,7 @@ export const StorySection: React.FC = () => {
                       className="w-full text-left group cursor-pointer"
                     >
                       <div className="flex items-baseline gap-2 text-xs text-[#6B645C] mb-0.5">
-                        <span className="font-mono-tabular font-semibold text-[#1B3B2B]">
+                        <span className="font-mono-tabular font-semibold text-[#B9423A]">
                           {step.era}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -318,7 +318,7 @@ export const StorySection: React.FC = () => {
               <p className="font-display text-lg sm:text-xl font-medium text-[#181615] leading-snug mb-3">
                 “You do not need to have everything to begin. You only need the courage to take the first step, the willingness to keep learning, the humility to listen, and the faith to keep moving forward when things do not go as planned.”
               </p>
-              <footer className="text-xs font-medium text-[#1B3B2B]">
+              <footer className="text-xs font-medium text-[#B9423A]">
                 Once again, salamat sa padayon nga suporta! All glory belongs to God.
               </footer>
             </blockquote>

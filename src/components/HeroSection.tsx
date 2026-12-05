@@ -41,7 +41,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <button
                   type="button"
                   onClick={onExploreMenu}
-                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B2B]"
+                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DD5F56]"
                 >
                   <span>View Menu</span>
                   <ArrowRight className="w-4 h-4" />
@@ -50,9 +50,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <button
                   type="button"
                   onClick={onVisitLocation}
-                  className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B2B]"
+                  className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] text-sm font-medium text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DD5F56]"
                 >
-                  <MapPin className="w-4 h-4 text-[#1B3B2B]" />
+                  <MapPin className="w-4 h-4 text-[#DD5F56]" />
                   <span>Find Coffee Shop</span>
                 </button>
               </div>
@@ -71,7 +71,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <button
                     type="button"
                     onClick={onOpenAccount}
-                    className="text-sm font-medium text-[#1B3B2B] underline underline-offset-4 hover:text-[#142D20] cursor-pointer whitespace-nowrap shrink-0"
+                    className="text-sm font-medium text-[#B9423A] underline underline-offset-4 hover:text-[#96312A] cursor-pointer whitespace-nowrap shrink-0"
                   >
                     My Account
                   </button>
@@ -84,7 +84,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => openAuthModal(false)}
-                    className="text-sm font-semibold text-[#1B3B2B] underline underline-offset-4 hover:text-[#142D20] cursor-pointer whitespace-nowrap shrink-0"
+                    className="text-sm font-semibold text-[#B9423A] underline underline-offset-4 hover:text-[#96312A] cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Admin Login
                   </button>

@@ -27,7 +27,8 @@
             "Beyond Coffee",
             "Specialty Options",
             "Homegrown Signature",
-            "Blended Drinks"
+            "Blended Drinks",
+            "Coffee Beans"
           ]
         },
         "description": {
@@ -332,6 +333,7 @@
             "home",
             "holiday-treats",
             "menu",
+            "coffee-beans",
             "story",
             "orders",
             "location",

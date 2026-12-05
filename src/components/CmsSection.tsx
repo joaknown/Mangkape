@@ -14,7 +14,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { MENU_CATEGORIES, TRACKED_PAGES } from '../data/catalog';
+import { ALL_CATALOG_CATEGORIES, TRACKED_PAGES } from '../data/catalog';
 import { useShop } from '../context/ShopContext';
 import type { MenuCategory, MenuItem } from '../types/coffee';
 import { ResilientImage } from './ResilientImage';
@@ -82,10 +82,12 @@ export const CmsSection: React.FC = () => {
     menuItems,
     isMenuSeeded,
     hasLegacyMenu,
+    hasMissingCoffeeBeans,
     itemPopularityById,
     pageStats,
     pageStatsLoading,
     seedDefaultMenu,
+    seedMissingCoffeeBeans,
     saveMenuItem,
     deleteMenuItem,
     resetMenuPhotosToDefault,
@@ -369,7 +371,7 @@ export const CmsSection: React.FC = () => {
                     : 'Default Starter Catalog Active (Auto-syncs on your first edit)'}
                 </p>
                 <p className="text-xs text-[#6B645C] mt-0.5">
-                  All menu items use the enhanced Mang Kape cup photo by default unless you upload a custom drink photo.
+                  Drinks default to the Mang Kape cup photo and Coffee Beans default to the Mang Kape coffee bag photo unless you upload a custom image.
                 </p>
               </div>
 
@@ -388,10 +390,21 @@ export const CmsSection: React.FC = () => {
                     }}
                     className="inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[40px] text-xs font-semibold text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded-lg transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
                   >
-                    <RotateCcw className="w-3.5 h-3.5 text-[#1B3B2B]" />
+                    <RotateCcw className="w-3.5 h-3.5 text-[#DD5F56]" />
                     <span>
-                      {resettingPhotos ? 'Applying...' : 'Use Default Cup for All'}
+                      {resettingPhotos ? 'Applying...' : 'Use Default Photos'}
                     </span>
+                  </button>
+                )}
+
+                {hasMissingCoffeeBeans && (
+                  <button
+                    type="button"
+                    onClick={seedMissingCoffeeBeans}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-xs font-semibold text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <UploadCloud className="w-4 h-4 text-[#DD5F56]" />
+                    <span>Sync 7 Coffee Bean Bags</span>
                   </button>
                 )}
 
@@ -401,11 +414,11 @@ export const CmsSection: React.FC = () => {
                     onClick={seedDefaultMenu}
                     className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-xs font-semibold text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <UploadCloud className="w-4 h-4 text-[#1B3B2B]" />
+                    <UploadCloud className="w-4 h-4 text-[#DD5F56]" />
                     <span>
                       {hasLegacyMenu
-                        ? 'Sync New Mang Kape Menu (31 Items)'
-                        : 'Sync Menu to Firestore'}
+                        ? 'Sync New Mang Kape Catalog (38 Items)'
+                        : 'Sync Catalog to Firestore'}
                     </span>
                   </button>
                 )}
@@ -413,7 +426,7 @@ export const CmsSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={openNewForm}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-xs font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-xs font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Seasonal / Menu Item</span>
@@ -432,7 +445,7 @@ export const CmsSection: React.FC = () => {
                     onChange={(e) => setCmsSearch(e.target.value)}
                     placeholder="Search items to edit, price, or upload photos..."
                     aria-label="Search store manager menu items"
-                    className="w-full pl-10 pr-9 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                    className="w-full pl-10 pr-9 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                   />
                   {cmsSearch && (
                     <button
@@ -463,18 +476,18 @@ export const CmsSection: React.FC = () => {
                     onClick={() => setPhotoFilter('temp')}
                     className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                       photoFilter === 'temp'
-                        ? 'bg-[#1B3B2B] text-white border-[#1B3B2B]'
+                        ? 'bg-[#DD5F56] text-white border-[#DD5F56]'
                         : 'bg-[#FAF9F6] text-[#4E4842] border-[#DFD9CC] hover:text-[#181615]'
                     }`}
                   >
-                    Default Cup ({photoCounts.temp})
+                    Default Photo ({photoCounts.temp})
                   </button>
                   <button
                     type="button"
                     onClick={() => setPhotoFilter('custom')}
                     className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                       photoFilter === 'custom'
-                        ? 'bg-[#1B3B2B] text-white border-[#1B3B2B]'
+                        ? 'bg-[#DD5F56] text-white border-[#DD5F56]'
                         : 'bg-[#FAF9F6] text-[#4E4842] border-[#DFD9CC] hover:text-[#181615]'
                     }`}
                   >
@@ -490,20 +503,20 @@ export const CmsSection: React.FC = () => {
                     onClick={() => setCmsCategory('All')}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                       cmsCategory === 'All'
-                        ? 'bg-[#1B3B2B] text-white'
+                        ? 'bg-[#DD5F56] text-white'
                         : 'bg-[#F3F1EC] text-[#4E4842] hover:text-[#181615]'
                     }`}
                   >
                     All Categories ({menuItems.length})
                   </button>
-                  {MENU_CATEGORIES.map((category) => (
+                  {ALL_CATALOG_CATEGORIES.map((category) => (
                     <button
                       key={category}
                       type="button"
                       onClick={() => setCmsCategory(category)}
                       className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                         cmsCategory === category
-                          ? 'bg-[#1B3B2B] text-white'
+                          ? 'bg-[#DD5F56] text-white'
                           : 'bg-[#F3F1EC] text-[#4E4842] hover:text-[#181615]'
                       }`}
                     >
@@ -582,15 +595,20 @@ export const CmsSection: React.FC = () => {
                     <div className="flex-1 space-y-3 w-full">
                       <div>
                         <p className="text-xs font-semibold text-[#181615]">
-                          {draft.imageUrl ? 'Custom Item Photo' : 'Default Mang Kape Cup Photo Active'}
+                          {draft.imageUrl
+                            ? 'Custom Item Photo'
+                            : draft.category === 'Coffee Beans'
+                              ? 'Default Mang Kape Coffee Bag Photo Active'
+                              : 'Default Mang Kape Cup Photo Active'}
                         </p>
                         <p className="text-xs text-[#6B645C] mt-0.5">
-                          Upload a square or landscape photo to override the default Mang Kape cup photo for this drink.
+                          Upload a square or landscape photo to override the default Mang Kape{' '}
+                          {draft.category === 'Coffee Beans' ? 'bag' : 'cup'} photo for this item.
                         </p>
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <label className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg cursor-pointer transition-colors whitespace-nowrap">
+                        <label className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg cursor-pointer transition-colors whitespace-nowrap">
                           <Camera className="w-3.5 h-3.5" />
                           <span>
                             {uploadingItemId === 'draft'
@@ -614,10 +632,18 @@ export const CmsSection: React.FC = () => {
                         {draft.imageUrl && (
                           <button
                             type="button"
-                            onClick={() => setDraft({ ...draft, imageUrl: '', imageKey: 'latte' })}
+                            onClick={() =>
+                              setDraft({
+                                ...draft,
+                                imageUrl: '',
+                                imageKey: draft.category === 'Coffee Beans' ? 'beans' : 'latte',
+                              })
+                            }
                             className="px-3 py-2 text-xs font-medium text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded-lg cursor-pointer whitespace-nowrap"
                           >
-                            Revert to Default Cup
+                            {draft.category === 'Coffee Beans'
+                              ? 'Revert to Default Bag'
+                              : 'Revert to Default Cup'}
                           </button>
                         )}
                       </div>
@@ -636,7 +662,7 @@ export const CmsSection: React.FC = () => {
                         value={draft.name}
                         onChange={(e) => setDraft({ ...draft, name: e.target.value })}
                         placeholder="e.g. Honey Lavender Cortado"
-                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                       />
                     </div>
 
@@ -646,12 +672,17 @@ export const CmsSection: React.FC = () => {
                       </label>
                       <select
                         value={draft.category}
-                        onChange={(e) =>
-                          setDraft({ ...draft, category: e.target.value as MenuCategory })
-                        }
-                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                        onChange={(e) => {
+                          const nextCat = e.target.value as MenuCategory;
+                          setDraft({
+                            ...draft,
+                            category: nextCat,
+                            imageKey: nextCat === 'Coffee Beans' ? 'beans' : 'latte',
+                          });
+                        }}
+                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                       >
-                        {MENU_CATEGORIES.map((c) => (
+                        {ALL_CATALOG_CATEGORIES.map((c) => (
                           <option key={c} value={c}>
                             {c}
                           </option>
@@ -671,7 +702,7 @@ export const CmsSection: React.FC = () => {
                         required
                         value={priceInput}
                         onChange={(e) => setPriceInput(e.target.value)}
-                        className="w-full px-3 py-2 text-sm font-mono-tabular bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                        className="w-full px-3 py-2 text-sm font-mono-tabular bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                       />
                     </div>
                   </div>
@@ -686,7 +717,7 @@ export const CmsSection: React.FC = () => {
                       value={draft.tastingNotes}
                       onChange={(e) => setDraft({ ...draft, tastingNotes: e.target.value })}
                       placeholder="Wildflower honey · Culinary lavender · Velvet espresso"
-                      className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                      className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                     />
                   </div>
 
@@ -701,7 +732,7 @@ export const CmsSection: React.FC = () => {
                       value={draft.description}
                       onChange={(e) => setDraft({ ...draft, description: e.target.value })}
                       placeholder="Preparation details and origin notes..."
-                      className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                      className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                     />
                   </div>
 
@@ -711,7 +742,7 @@ export const CmsSection: React.FC = () => {
                         type="checkbox"
                         checked={draft.isSeasonal}
                         onChange={(e) => setDraft({ ...draft, isSeasonal: e.target.checked })}
-                        className="w-4 h-4 accent-[#1B3B2B]"
+                        className="w-4 h-4 accent-[#DD5F56]"
                       />
                       <span>Seasonal Special</span>
                     </label>
@@ -721,7 +752,7 @@ export const CmsSection: React.FC = () => {
                         type="checkbox"
                         checked={draft.inStock}
                         onChange={(e) => setDraft({ ...draft, inStock: e.target.checked })}
-                        className="w-4 h-4 accent-[#1B3B2B]"
+                        className="w-4 h-4 accent-[#DD5F56]"
                       />
                       <span>In Stock</span>
                     </label>
@@ -731,7 +762,7 @@ export const CmsSection: React.FC = () => {
                         type="checkbox"
                         checked={draft.featured}
                         onChange={(e) => setDraft({ ...draft, featured: e.target.checked })}
-                        className="w-4 h-4 accent-[#1B3B2B]"
+                        className="w-4 h-4 accent-[#DD5F56]"
                       />
                       <span>Featured</span>
                     </label>
@@ -748,7 +779,7 @@ export const CmsSection: React.FC = () => {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="px-5 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                      className="px-5 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {saving ? 'Saving...' : editingId ? 'Save Changes' : 'Publish Item'}
                     </button>
@@ -770,7 +801,7 @@ export const CmsSection: React.FC = () => {
                     setCmsCategory('All');
                     setPhotoFilter('all');
                   }}
-                  className="px-4 py-2 text-xs font-semibold text-[#1B3B2B] bg-[#F3F1EC] hover:bg-[#E8E4DA] rounded-lg transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-[#B9423A] bg-[#F3F1EC] hover:bg-[#E8E4DA] rounded-lg transition-colors cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -815,13 +846,17 @@ export const CmsSection: React.FC = () => {
                               <div className="space-y-1">
                                 <p
                                   className={`text-[11px] font-medium ${
-                                    hasCustomPhoto ? 'text-[#1B3B2B]' : 'text-[#6B645C]'
+                                    hasCustomPhoto ? 'text-[#B9423A]' : 'text-[#6B645C]'
                                   }`}
                                 >
-                                  {hasCustomPhoto ? 'Custom' : 'Default cup'}
+                                  {hasCustomPhoto
+                                    ? 'Custom'
+                                    : item.category === 'Coffee Beans'
+                                      ? 'Default bag'
+                                      : 'Default cup'}
                                 </p>
                                 <label className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded cursor-pointer transition-colors">
-                                  <Camera className="w-3 h-3 text-[#1B3B2B]" />
+                                  <Camera className="w-3 h-3 text-[#DD5F56]" />
                                   <span>
                                     {isUploading
                                       ? 'Saving...'
@@ -890,7 +925,7 @@ export const CmsSection: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleQuickPriceSave(item)}
-                                  className="p-1.5 rounded-md bg-[#1B3B2B] text-white hover:bg-[#142D20] cursor-pointer"
+                                  className="p-1.5 rounded-md bg-[#DD5F56] text-white hover:bg-[#C44A41] cursor-pointer"
                                   aria-label={`Save price for ${item.name}`}
                                 >
                                   <Check className="w-3.5 h-3.5" />
@@ -904,7 +939,7 @@ export const CmsSection: React.FC = () => {
                               onClick={() => handleToggleField(item, 'isSeasonal')}
                               className={`px-2.5 py-1 text-xs font-medium rounded-md border cursor-pointer ${
                                 item.isSeasonal
-                                  ? 'bg-[#1B3B2B]/10 border-[#1B3B2B]/30 text-[#1B3B2B]'
+                                  ? 'bg-[#DD5F56]/10 border-[#DD5F56]/35 text-[#B9423A]'
                                   : 'bg-[#FAF9F6] border-[#DFD9CC] text-[#6B645C]'
                               }`}
                             >
@@ -975,7 +1010,7 @@ export const CmsSection: React.FC = () => {
               <div className="bg-white rounded-xl border border-[#E6E2D8] p-5">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <p className="text-xs font-medium text-[#6B645C]">Total Website Views</p>
-                  <Eye className="w-4 h-4 text-[#1B3B2B]" />
+                  <Eye className="w-4 h-4 text-[#DD5F56]" />
                 </div>
                 <p className="font-display text-3xl font-semibold font-mono-tabular text-[#181615]">
                   {analyticsSummary.totalWebsiteViews.toLocaleString()}
@@ -988,7 +1023,7 @@ export const CmsSection: React.FC = () => {
               <div className="bg-white rounded-xl border border-[#E6E2D8] p-5">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <p className="text-xs font-medium text-[#6B645C]">Unique Visitors</p>
-                  <Users className="w-4 h-4 text-[#1B3B2B]" />
+                  <Users className="w-4 h-4 text-[#DD5F56]" />
                 </div>
                 <p className="font-display text-3xl font-semibold font-mono-tabular text-[#181615]">
                   {analyticsSummary.totalUniqueVisitors.toLocaleString()}
@@ -1001,7 +1036,7 @@ export const CmsSection: React.FC = () => {
               <div className="bg-white rounded-xl border border-[#E6E2D8] p-5">
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <p className="text-xs font-medium text-[#6B645C]">Most Visited Page</p>
-                  <BarChart3 className="w-4 h-4 text-[#1B3B2B]" />
+                  <BarChart3 className="w-4 h-4 text-[#DD5F56]" />
                 </div>
                 <p className="font-display text-2xl font-semibold text-[#181615] truncate">
                   {analyticsSummary.topPage && analyticsSummary.topPage.views > 0
@@ -1108,7 +1143,7 @@ export const CmsSection: React.FC = () => {
 
                         return (
                           <tr key={page.id} className="hover:bg-[#FAF9F6]">
-                            <td className="py-3.5 px-5 font-mono-tabular text-xs font-semibold text-[#1B3B2B]">
+                            <td className="py-3.5 px-5 font-mono-tabular text-xs font-semibold text-[#B9423A]">
                               {String(index + 1).padStart(2, '0')}
                             </td>
                             <td className="py-3.5 px-4">
@@ -1130,7 +1165,7 @@ export const CmsSection: React.FC = () => {
                               <div className="flex items-center gap-3">
                                 <div className="flex-1 h-2 bg-[#EFECE4] rounded-full overflow-hidden">
                                   <div
-                                    className="h-full bg-[#1B3B2B] rounded-full transition-all duration-200"
+                                    className="h-full bg-[#DD5F56] rounded-full transition-all duration-200"
                                     style={{ width: `${sharePct}%` }}
                                   />
                                 </div>

@@ -120,7 +120,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                       onNavigate('cms');
                     }
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-xs font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-xs font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>Open Store Manager</span>
                 </a>
@@ -162,7 +162,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                 <button
                   type="button"
                   onClick={() => openAuthModal(false)}
-                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <UserCheck className="w-4 h-4" />
                   <span>Admin Login</span>
@@ -230,7 +230,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                     }}
                     className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] text-xs font-semibold text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded-lg transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto"
                   >
-                    <Pencil className="w-3.5 h-3.5 text-[#1B3B2B]" />
+                    <Pencil className="w-3.5 h-3.5 text-[#DD5F56]" />
                     <span>Update Information</span>
                   </button>
                 )}
@@ -258,7 +258,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                         maxLength={80}
                         value={profileName}
                         onChange={(e) => setProfileName(e.target.value)}
-                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                       />
                     </div>
 
@@ -272,7 +272,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                         value={profilePhone}
                         onChange={(e) => setProfilePhone(e.target.value)}
                         placeholder="0917 123 4567"
-                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                       />
                     </div>
 
@@ -299,7 +299,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                       value={profileAddress}
                       onChange={(e) => setProfileAddress(e.target.value)}
                       placeholder="Burgos St, Roxas City, Capiz"
-                      className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                      className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                     />
                   </div>
 
@@ -311,7 +311,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                       <select
                         value={profileTemp}
                         onChange={(e) => setProfileTemp(e.target.value as TempOption)}
-                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                       >
                         <option value="Hot">Hot</option>
                         <option value="Iced">Iced</option>
@@ -325,7 +325,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                       <select
                         value={profileSize}
                         onChange={(e) => setProfileSize(e.target.value as DrinkSize)}
-                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                       >
                         <option value="12 oz">12 oz</option>
                         <option value="16 oz">16 oz</option>
@@ -340,7 +340,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                       <select
                         value={profileMilk}
                         onChange={(e) => setProfileMilk(e.target.value as MilkOption)}
-                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#1B3B2B]"
+                        className="w-full px-3 py-2 text-sm bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg focus:outline-2 focus:outline-[#DD5F56]"
                       >
                         <option value="Whole Milk">Whole Milk</option>
                         <option value="Oat Milk (Oatside)">Oat Milk (Oatside)</option>
@@ -366,7 +366,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                     <button
                       type="submit"
                       disabled={savingProfile}
-                      className="px-5 py-2.5 min-h-[40px] text-xs font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                      className="px-5 py-2.5 min-h-[40px] text-xs font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {savingProfile ? 'Saving...' : 'Save Information'}
                     </button>
@@ -394,7 +394,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                   </div>
                   <div>
                     <p className="text-xs text-[#6B645C] mb-1">Usual Cup Notes</p>
-                    <p className="text-sm font-medium text-[#1B3B2B]">
+                    <p className="text-sm font-medium text-[#B9423A]">
                       {`${userProfile?.preferredTemp || 'Iced'} · ${userProfile?.preferredSize || '16 oz'} · ${userProfile?.preferredMilk || 'Whole Milk'}`}
                     </p>
                   </div>
@@ -424,7 +424,7 @@ export const AccountAndTrackingSection: React.FC<AccountAndTrackingSectionProps>
                         onNavigate('menu');
                       }
                     }}
-                    className="inline-flex items-center px-4 py-2 text-xs font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors"
+                    className="inline-flex items-center px-4 py-2 text-xs font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors"
                   >
                     Browse Drinks Menu
                   </a>

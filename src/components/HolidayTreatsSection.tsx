@@ -88,10 +88,10 @@ export const HolidayTreatsSection: React.FC<HolidayTreatsSectionProps> = ({
           <button
             type="button"
             onClick={onExploreMenu}
-            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-[#181615] bg-white hover:bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B2B]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-[#181615] bg-white hover:bg-[#FAF9F6] border border-[#DFD9CC] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DD5F56]"
           >
             <span>Browse Full Drink Menu</span>
-            <ArrowDownRight className="w-4 h-4 text-[#1B3B2B]" />
+            <ArrowDownRight className="w-4 h-4 text-[#DD5F56]" />
           </button>
         </div>
 
@@ -105,7 +105,7 @@ export const HolidayTreatsSection: React.FC<HolidayTreatsSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedTreat(treat)}
-                className="relative aspect-[3/4] w-full bg-[#EFECE4] overflow-hidden block text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1B3B2B]"
+                className="relative aspect-[3/4] w-full bg-[#EFECE4] overflow-hidden block text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#DD5F56]"
                 aria-label={`View full Holiday Treats feature card for ${treat.name}`}
               >
                 <img
@@ -124,7 +124,7 @@ export const HolidayTreatsSection: React.FC<HolidayTreatsSectionProps> = ({
                   <h3 className="font-display text-xl font-semibold text-[#181615] leading-snug">
                     {treat.name}
                   </h3>
-                  <p className="text-xs font-medium text-[#1B3B2B] mt-1">{treat.subtitle}</p>
+                  <p className="text-xs font-medium text-[#B9423A] mt-1">{treat.subtitle}</p>
                   <p className="text-sm text-[#4E4842] leading-relaxed mt-2.5">
                     {treat.pairingNote}
                   </p>
@@ -137,7 +137,7 @@ export const HolidayTreatsSection: React.FC<HolidayTreatsSectionProps> = ({
                     onClick={() => setSelectedTreat(treat)}
                     className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] text-xs font-medium text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    <Maximize2 className="w-3.5 h-3.5 text-[#1B3B2B]" />
+                    <Maximize2 className="w-3.5 h-3.5 text-[#DD5F56]" />
                     <span>View Story</span>
                   </button>
                 </div>
@@ -195,7 +195,7 @@ export const HolidayTreatsSection: React.FC<HolidayTreatsSectionProps> = ({
               <div className="md:col-span-6 flex flex-col justify-between space-y-5">
                 <div className="space-y-4">
                   <div>
-                    <p className="text-xs font-medium text-[#1B3B2B] mb-1">Flavor Profile</p>
+                    <p className="text-xs font-medium text-[#B9423A] mb-1">Flavor Profile</p>
                     <p className="text-sm font-medium text-[#181615]">{selectedTreat.subtitle}</p>
                   </div>
 
@@ -220,7 +220,7 @@ export const HolidayTreatsSection: React.FC<HolidayTreatsSectionProps> = ({
                       setSelectedTreat(null);
                       onVisitLocation();
                     }}
-                    className="px-4 py-2.5 min-h-[44px] text-xs font-semibold text-white bg-[#1B3B2B] hover:bg-[#142D20] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                    className="px-4 py-2.5 min-h-[44px] text-xs font-semibold text-white bg-[#DD5F56] hover:bg-[#C44A41] rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Visit Us in Roxas City
                   </button>

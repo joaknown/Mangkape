@@ -25,9 +25,10 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import {
+  ALL_CATALOG_CATEGORIES,
   BASE_ITEM_POPULARITY,
+  DEFAULT_COFFEE_BEANS,
   DEFAULT_MENU_ITEMS,
-  MENU_CATEGORIES,
   TRACKED_PAGES,
 } from '../data/catalog';
 import {
@@ -84,6 +85,7 @@ interface ShopContextValue {
   menuItems: MenuItem[];
   isMenuSeeded: boolean;
   hasLegacyMenu: boolean;
+  hasMissingCoffeeBeans: boolean;
   menuLoading: boolean;
   itemPopularityById: Record<string, MenuItemPopularity>;
   reviewsByItemId: Record<string, MenuReview[]>;
@@ -102,6 +104,7 @@ interface ShopContextValue {
   updateUserProfile: (updates: UserProfileUpdateInput) => Promise<void>;
   signOutUser: () => Promise<void>;
   seedDefaultMenu: () => Promise<void>;
+  seedMissingCoffeeBeans: () => Promise<void>;
   saveMenuItem: (item: MenuItem, isNew: boolean) => Promise<void>;
   deleteMenuItem: (itemId: string) => Promise<void>;
   resetMenuPhotosToDefault: () => Promise<void>;
@@ -340,16 +343,25 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const hasLegacyMenu = Boolean(
     firestoreMenu &&
       firestoreMenu.length > 0 &&
-      firestoreMenu.some((m) => !MENU_CATEGORIES.includes(m.category))
+      firestoreMenu.some((m) => !ALL_CATALOG_CATEGORIES.includes(m.category))
   );
   const hasLegacyOnlyMenu = Boolean(
     firestoreMenu &&
       firestoreMenu.length > 0 &&
-      firestoreMenu.every((m) => !MENU_CATEGORIES.includes(m.category))
+      firestoreMenu.every((m) => !ALL_CATALOG_CATEGORIES.includes(m.category))
+  );
+  const hasMissingCoffeeBeans = Boolean(
+    firestoreMenu &&
+      firestoreMenu.length > 0 &&
+      !hasLegacyOnlyMenu &&
+      !firestoreMenu.some((m) => m.category === 'Coffee Beans')
   );
   const isMenuSeeded = Boolean(firestoreMenu && firestoreMenu.length > 0);
   const menuItems = useMemo(() => {
     if (firestoreMenu && firestoreMenu.length > 0 && !hasLegacyOnlyMenu) {
+      if (!firestoreMenu.some((m) => m.category === 'Coffee Beans')) {
+        return [...firestoreMenu, ...DEFAULT_COFFEE_BEANS];
+      }
       return firestoreMenu;
     }
     return DEFAULT_MENU_ITEMS;
@@ -957,7 +969,45 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     try {
       await batch.commit();
-      showToast('Published Mang Kape menu (31 items) to live Store Manager');
+      showToast(`Published Mang Kape catalog (${DEFAULT_MENU_ITEMS.length} items) to live Store Manager`);
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, 'menuItems');
+    }
+  }, [isAdmin, firestoreMenu, showToast]);
+
+  const seedMissingCoffeeBeans = useCallback(async () => {
+    if (!isAdmin) return;
+    const existingIds = new Set((firestoreMenu ?? []).map((item) => sanitizeId(item.id)));
+    const toAdd = DEFAULT_COFFEE_BEANS.filter((bean) => !existingIds.has(sanitizeId(bean.id)));
+    if (toAdd.length === 0) {
+      showToast('All 7 coffee bean bags are already synced');
+      return;
+    }
+
+    const batch = writeBatch(db);
+    toAdd.forEach((item) => {
+      const cleanId = sanitizeId(item.id);
+      batch.set(doc(db, 'menuItems', cleanId), {
+        id: cleanId,
+        name: item.name.slice(0, 80),
+        category: item.category,
+        description: item.description.slice(0, 260),
+        tastingNotes: item.tastingNotes.slice(0, 120),
+        priceCents: Math.min(500000, Math.max(50, Math.round(item.priceCents))),
+        isSeasonal: item.isSeasonal,
+        inStock: item.inStock,
+        featured: item.featured,
+        imageKey: item.imageKey,
+        imageUrl: (item.imageUrl || '').slice(0, 250000),
+        sortOrder: item.sortOrder,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    });
+
+    try {
+      await batch.commit();
+      showToast(`Added ${toAdd.length} coffee bean bags to Store Manager`);
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, 'menuItems');
     }
@@ -1038,12 +1088,13 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return;
         }
 
-        if (isNew) {
+        const existsInFirestore = firestoreMenu.some((m) => sanitizeId(m.id) === cleanId);
+        if (isNew || !existsInFirestore) {
           await setDoc(ref, {
             ...payload,
             createdAt: serverTimestamp(),
           });
-          showToast(`Published "${payload.name}" to menu`);
+          showToast(`Published "${payload.name}" to catalog`);
         } else {
           await updateDoc(ref, payload);
           showToast(`Updated "${payload.name}"`);
@@ -1076,7 +1127,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const resetMenuPhotosToDefault = useCallback(async () => {
     if (!isAdmin) return;
     if (!firestoreMenu || firestoreMenu.length === 0) {
-      showToast('All menu items already use the default Mang Kape cup photo');
+      showToast('All catalog items already use default photos');
       return;
     }
 
@@ -1084,11 +1135,12 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     let updatedCount = 0;
 
     firestoreMenu.forEach((item) => {
-      if ((item.imageUrl && item.imageUrl.trim()) || item.imageKey !== 'latte') {
+      const defaultKey = item.category === 'Coffee Beans' ? 'beans' : 'latte';
+      if ((item.imageUrl && item.imageUrl.trim()) || item.imageKey !== defaultKey) {
         const cleanId = sanitizeId(item.id);
         batch.update(doc(db, 'menuItems', cleanId), {
           imageUrl: '',
-          imageKey: 'latte',
+          imageKey: defaultKey,
           updatedAt: serverTimestamp(),
         });
         updatedCount += 1;
@@ -1096,13 +1148,13 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     if (updatedCount === 0) {
-      showToast('All menu items already use the default Mang Kape cup photo');
+      showToast('All catalog items already use default photos');
       return;
     }
 
     try {
       await batch.commit();
-      showToast(`Applied default Mang Kape cup photo to ${updatedCount} menu items`);
+      showToast(`Applied default photos to ${updatedCount} catalog items`);
     } catch (error) {
       handleFirestoreError(error, OperationType.UPDATE, 'menuItems');
     }
@@ -1123,6 +1175,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
         menuItems,
         isMenuSeeded,
         hasLegacyMenu,
+        hasMissingCoffeeBeans,
         menuLoading,
         itemPopularityById,
         reviewsByItemId,
@@ -1141,6 +1194,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updateUserProfile,
         signOutUser,
         seedDefaultMenu,
+        seedMissingCoffeeBeans,
         saveMenuItem,
         deleteMenuItem,
         resetMenuPhotosToDefault,

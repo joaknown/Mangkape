@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <p className="font-display text-lg font-semibold text-[#181615] leading-tight">
                   {SHOP_DETAILS.name}
                 </p>
-                <p className="text-sm font-medium text-[#1B3B2B]">
+                <p className="text-sm font-medium text-[#B9423A]">
                   {SHOP_DETAILS.tagline}.
                 </p>
               </div>
@@ -46,6 +46,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             {[
               { label: 'Holiday Treats', target: 'holiday-treats' },
               { label: 'Drinks Menu', target: 'menu' },
+              { label: 'Coffee Beans', target: 'coffee-beans' },
               { label: 'Our Story', target: 'story' },
               { label: 'Member Account', target: 'orders' },
               { label: 'Location Map', target: 'location' },
