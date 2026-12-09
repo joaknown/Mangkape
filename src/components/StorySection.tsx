@@ -99,44 +99,44 @@ const ARCHIVE_PHOTOS: StoryPhoto[] = [
 const MILESTONES = [
   {
     era: '2019',
-    place: 'Pouches, Drip Bags & Selling Cold Brew',
+    place: 'Online Roots · Grounds, Drip Bags & Cold Brew',
     summary:
-      'Started as a small online coffee business selling ground pouches, drip bags, and cold brew delivered personally.',
+      'Started as a small online business selling coffee grounds in pouches, drip bag coffee, and later, cold brew coffee.',
     photoIndex: 0,
   },
   {
     era: 'Feb 6, 2021',
     place: 'Back of Villareal Stadium',
     summary:
-      'Launched our first pop-up coffee cart serving walkers, joggers, bikers, and passersby.',
+      'Launched our pop-up coffee cart serving hot coffee—and soon cold drinks—to walkers, joggers, bikers, and passersby.',
     photoIndex: 1,
   },
   {
     era: 'Weekends',
     place: 'Pueblo de Panay',
     summary:
-      'Built lasting community bonds as regulars inspired us to find a weekday spot.',
+      'Where familiar faces became regular customers, and regular customers became friends who encouraged us to find a weekday spot.',
     photoIndex: 5,
   },
   {
     era: '9 Months',
     place: 'Happyville Academy Covered Gym',
     summary:
-      'Our first simple physical store where regular customers could visit day to day.',
+      'Our first physical store offered by a friend’s aunt—a simple space that gave us a glimpse of the coffee shop we hoped to build.',
     photoIndex: 7,
   },
   {
     era: 'Boulevard',
     place: 'In front of SM City Roxas',
     summary:
-      'Transferred to the Boulevard and expanded into a larger space nearby to serve growing demand.',
+      'Transferred to the Boulevard and later relocated to a larger space nearby, learning resilience, adaptability, and perseverance.',
     photoIndex: 10,
   },
   {
     era: 'Today',
     place: 'Burgos, in front of Saint Mary’s Academy',
     summary:
-      'Our permanent, welcoming air-conditioned home in Roxas City—years of prayers and perseverance fulfilled.',
+      'Our permanent, welcoming, air-conditioned home—representing years of hard work, prayers offered, and hopes fulfilled.',
     photoIndex: 11,
   },
 ];
@@ -165,7 +165,7 @@ export const StorySection: React.FC = () => {
               className="font-display text-3xl sm:text-4xl font-semibold text-[#181615] tracking-tight"
               style={{ textWrap: 'balance' }}
             >
-              A Story of Humble Beginnings
+              MANG KAPE: A Story of Humble Beginnings
             </h2>
           </div>
 
@@ -176,13 +176,13 @@ export const StorySection: React.FC = () => {
             className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] text-xs font-medium text-[#181615] bg-[#F3F1EC] hover:bg-[#E8E4DA] border border-[#DFD9CC] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
           >
             <FileText className="w-3.5 h-3.5 text-[#DD5F56]" />
-            <span>Read Original Story PDF</span>
+            <span>Read Story PDF</span>
           </a>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Throwback Photo Archive + Journey Timeline */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
             <div className="bg-white rounded-xl border border-[#E6E2D8] overflow-hidden">
               <div className="aspect-[4/3] bg-[#F3F1EC] relative overflow-hidden">
                 <img
@@ -283,10 +283,10 @@ export const StorySection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Full Narrative Story */}
-          <div className="lg:col-span-7 space-y-5 text-[15px] leading-[1.72] text-[#4E4842]">
+          {/* Right Column: Complete Narrative Story */}
+          <div className="lg:col-span-7 space-y-5 text-[15px] leading-[1.74] text-[#4E4842]">
             <p>
-              Mang Kape began in <strong className="font-semibold text-[#181615]">2019</strong> as a small online business selling coffee grounds in pouches, drip bag coffee, and cold brew coffee. We personally delivered orders to customers and shipped them to different locations, driven by a simple goal: to share good coffee with people.
+              Mang Kape began in <strong className="font-semibold text-[#181615]">2019</strong> as a small online business selling coffee grounds in pouches, drip bag coffee, and later, cold brew coffee. We personally delivered orders to customers and shipped them to different locations, driven by a simple goal: to share good coffee with people.
             </p>
 
             <p>
@@ -298,7 +298,11 @@ export const StorySection: React.FC = () => {
             </p>
 
             <p>
-              As our journey continued, we were given the opportunity to operate in <strong className="font-semibold text-[#181615]">Pueblo de Panay</strong> during weekends and holidays. There, we learned an important lesson: building a business is not just about selling products—it is about listening to customers, creating meaningful connections, and building a community. Many regulars often told us,{' '}
+              As our journey continued, we were given the opportunity to operate in <strong className="font-semibold text-[#181615]">Pueblo de Panay</strong> during weekends and holidays. There, we learned an important lesson: building a business is not just about selling products. It is also about listening to customers, creating meaningful connections, and building a community. Familiar faces became regular customers, and regular customers became friends.
+            </p>
+
+            <p>
+              Many of our customers often told us,{' '}
               <em className="text-[#181615]">
                 “Sir, tani may ara kamo sang lugar nga pwede namon kadtuan bisan weekdays.”
               </em>{' '}
@@ -306,22 +310,51 @@ export const StorySection: React.FC = () => {
             </p>
 
             <p>
-              By God’s grace, a friend’s aunt offered us a space at the covered gym of <strong className="font-semibold text-[#181615]">Happyville Academy</strong> for nine months—our first glimpse of having a physical store. When schools reopened, we moved to the Boulevard in front of <strong className="font-semibold text-[#181615]">SM City Roxas</strong> and later to a larger space nearby. Every move taught us resilience, adaptability, and perseverance.
+              By God’s grace, a new opportunity came through a friend whose aunt offered us a space at the covered gym of <strong className="font-semibold text-[#181615]">Happyville Academy</strong>. For nine months, we experienced having a physical store where customers could visit us regularly. Although it was simple, it marked a significant milestone in our journey and gave us a glimpse of the coffee shop we hoped to build someday.
             </p>
 
             <p>
-              At last, our journey led us to <strong className="font-semibold text-[#181615]">Burgos, in front of Saint Mary’s Academy</strong>—a permanent, welcoming, air-conditioned home where our community can comfortably enjoy good coffee regardless of the weather.
+              When schools reopened and normal operations resumed, we had to move once again. We transferred to the Boulevard in front of <strong className="font-semibold text-[#181615]">SM City Roxas</strong> and later relocated to a larger space nearby to accommodate our growing needs. Every move brought new challenges, expenses, and adjustments, but each one also taught us valuable lessons in resilience, adaptability, and perseverance.
             </p>
 
-            {/* Clean Typographic Pull-Quote (no thick left border) */}
-            <blockquote className="my-6 py-6 px-6 bg-[#F3F1EC] rounded-xl border border-[#E6E2D8]">
-              <p className="font-display text-lg sm:text-xl font-medium text-[#181615] leading-snug mb-3">
-                “You do not need to have everything to begin. You only need the courage to take the first step, the willingness to keep learning, the humility to listen, and the faith to keep moving forward when things do not go as planned.”
+            <p>
+              Eventually, changes in management meant that we would need to relocate yet again. It was a difficult season, especially since we had long prayed for a permanent coffee shop where customers could comfortably enjoy their coffee in a welcoming, air-conditioned space regardless of the weather.
+            </p>
+
+            <p>
+              At last, our journey led us to <strong className="font-semibold text-[#181615]">Burgos, in front of Saint Mary’s Academy</strong>. More than just a new location, it represents years of hard work, sacrifice, uncertainty, lessons learned, prayers offered, and hopes fulfilled. It is a place where we can continue sharing our passion for coffee, strengthening our community, and creating meaningful experiences for every customer who walks through our doors.
+            </p>
+
+            <div className="pt-4 border-t border-[#E6E2D8] space-y-5">
+              <p>
+                We share our story not because we have everything figured out, but because we know what it feels like to start small, work with limited resources, and keep moving forward even when the path ahead is uncertain. Every stage of our journey has taught us valuable lessons about service, perseverance, continuous learning, and faith.
               </p>
-              <footer className="text-xs font-medium text-[#B9423A]">
+
+              <p>
+                To everyone who supported Mang Kape by purchasing our coffee grounds, drip bags, and cold brew, visiting our coffee cart, sharing suggestions, and following us through every move, thank you. Your support has been an essential part of this journey, and we would not be where we are today without you.
+              </p>
+
+              <div className="space-y-3 pt-1">
+                <p className="font-medium text-[#181615]">
+                  If there is one lesson Mang Kape has taught us, it is this:
+                </p>
+
+                {/* Clean Typographic Pull-Quote (no thick left border) */}
+                <blockquote className="py-6 px-6 bg-[#F3F1EC] rounded-xl border border-[#E6E2D8]">
+                  <p className="font-display text-lg sm:text-xl font-semibold text-[#181615] leading-snug">
+                    You do not need to have everything to begin. You only need the courage to take the first step, the willingness to keep learning, the humility to listen, and the faith to keep moving forward when things do not go as planned.
+                  </p>
+                </blockquote>
+              </div>
+
+              <p>
+                Our story is a reminder that humble beginnings can lead to meaningful things when passion, perseverance, resilience, and faith come together.
+              </p>
+
+              <p className="text-sm font-semibold text-[#B9423A]">
                 Once again, salamat sa padayon nga suporta! All glory belongs to God.
-              </footer>
-            </blockquote>
+              </p>
+            </div>
           </div>
         </div>
       </div>

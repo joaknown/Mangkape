@@ -9,7 +9,7 @@ export const SHOP_DETAILS = {
   name: 'Mang Kape',
   tagline: 'Brewing happiness, one cup at a time',
   logoUrl: '/assets/aistudio/logo_with_R_offcial_registered_1a2fe5ec.png',
-  storyPdfUrl: '/assets/aistudio/Mang_Kape_-_A_Story_of_Humble_Beginnings_ebd25cbb.pdf',
+  storyPdfUrl: '/assets/aistudio/Mang_Kape_-_A_Story_of_Humble_Beginnings_e16187d0.pdf',
   menuPdfUrl: '/assets/aistudio/Mang_Kape_Menu_f9a2ffa2.pdf',
   addressLine: 'Burgos, in front of Saint Mary’s Academy, Roxas City, Capiz',
   neighborhood: 'Specialty Espresso & Pour-Over Bar · Est. 2019',
